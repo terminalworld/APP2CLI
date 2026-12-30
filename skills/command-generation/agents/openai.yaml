@@ -1,0 +1,4 @@
+interface:
+  display_name: "APP2CLI Command Generation"
+  short_description: "Generate general executable CLI command artifacts."
+  default_prompt: "Use $command-generation to generate one schema-conforming CLI command artifact from the supplied frozen inputs."

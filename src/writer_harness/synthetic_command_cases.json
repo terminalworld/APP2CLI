@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "provenance": "dataset-independent synthetic command validation",
+  "table": {
+    "rows": 3,
+    "cols": 2,
+    "data": [
+      ["Item", "Count"],
+      ["Alpha", "1"],
+      ["Beta", "2"]
+    ]
+  },
+  "operations": [
+    {
+      "operation_type": "writer_table_set_cell",
+      "arguments": {"table": 1, "row": 2, "column": 2, "value": "17"},
+      "expected_row": ["Alpha", "17"]
+    },
+    {
+      "operation_type": "writer_table_append_row",
+      "arguments": {"table": 1, "values": ["Gamma", "3"]},
+      "expected_row": ["Gamma", "3"]
+    }
+  ]
+}

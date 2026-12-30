@@ -1,0 +1,79 @@
+{
+  "schema_version": "libreoffice_transition_normalization_legacy",
+  "actions": {
+    "writer.document.insert_page_break": {
+      "command_aliases": [
+        "writer add-page-break"
+      ]
+    },
+    "writer-table-convert-text": {
+      "command_aliases": [
+        "writer.table.convert_selected_text"
+      ],
+      "parameter_aliases": {
+        "text": "source_text"
+      },
+      "parameter_value_aliases": {
+        "delimiter": {
+          "colon": ":",
+          "comma": ",",
+          "semicolon": ";",
+          "space": " ",
+          "tab": "\t"
+        }
+      },
+      "source_action_aliases": [
+        "writer.table.convert_text"
+      ]
+    },
+    "calc.search_replace.replace_all": {
+      "parameter_aliases": {
+        "replacement_term": "replacement_text",
+        "search_term": "search_text"
+      }
+    },
+    "spreadsheet.text_to_columns.apply": {
+      "claim_scope": "Delimiter-identity normalization only; merge-delimiter and other parsing options remain separate parameters and runtime state/delta comparison remains mandatory.",
+      "derived_parameters": {
+        "mode": {
+          "requires_any": ["delimiter"],
+          "value": "separated_by"
+        },
+        "parsing_mode": {
+          "requires_any": ["delimiter"],
+          "value": "separated_by"
+        },
+        "separation_mode": {
+          "requires_any": ["delimiter"],
+          "value": "separated_by"
+        }
+      },
+      "parameter_aliases": {
+        "enabled_delimiter": "delimiter",
+        "separator": "delimiter",
+        "source_column": "column",
+        "source_range": "range"
+      },
+      "parameter_value_aliases": {
+        "delimiter": {
+          "comma": ",",
+          "dot": ".",
+          "semicolon": ";",
+          "space": " "
+        },
+        "enabled_delimiter": {
+          "comma": ",",
+          "dot": ".",
+          "semicolon": ";",
+          "space": " "
+        },
+        "separator": {
+          "comma": ",",
+          "dot": ".",
+          "semicolon": ";",
+          "space": " "
+        }
+      }
+    }
+  }
+}

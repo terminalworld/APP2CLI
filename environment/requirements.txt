@@ -1,0 +1,4 @@
+defusedxml>=0.7,<1
+pytest>=8.0,<9
+qrcode>=7.4
+python-barcode>=0.15

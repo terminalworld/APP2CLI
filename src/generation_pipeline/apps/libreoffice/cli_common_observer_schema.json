@@ -1,0 +1,55 @@
+{
+  "routes": {
+    "libreoffice_writer": {
+      "observe_document_text:substring": {
+        "observer": "writer.document.text_slice",
+        "semantic_projection_map": {
+          "substring": "substring"
+        }
+      },
+      "parse_document_text:text": {
+        "force": true,
+        "observer": "writer.document.text_slice",
+        "observer_arguments": {
+          "table_fallback": false
+        },
+        "semantic_projection_map": {
+          "text": "substring"
+        }
+      },
+      "parse_document_text:text_range": {
+        "force": true,
+        "observer": "writer.document.text_slice",
+        "observer_arguments": {
+          "table_fallback": false
+        },
+        "semantic_projection_map": {
+          "text_range": "substring"
+        }
+      },
+      "parse_document_text:text_slice": {
+        "force": true,
+        "observer": "writer.document.text_slice",
+        "observer_arguments": {
+          "table_fallback": false
+        },
+        "semantic_projection_map": {
+          "text_slice": "substring"
+        }
+      },
+      "parse_tables:count": {
+        "observer": "writer.document.table_count",
+        "semantic_projection_map": {
+          "count": "count"
+        }
+      },
+      "parse_tables:row_count": {
+        "observer": "writer.document.table_state",
+        "semantic_projection_map": {
+          "row_count": "rows"
+        }
+      }
+    }
+  },
+  "schema_version": "libreoffice_cli_common_observer_schema_legacy"
+}

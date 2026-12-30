@@ -1,0 +1,174 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "app",
+    "source_test",
+    "seed_assets",
+    "setup",
+    "actions",
+    "checkpoints",
+    "teardown",
+    "unresolved"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 3},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "app": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "source_test": {"type": "string", "minLength": 1},
+    "seed_assets": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "setup": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "capability",
+          "operation_type",
+          "arguments",
+          "source_evidence"
+        ],
+        "properties": {
+          "action_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "capability": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+          },
+          "operation_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "arguments": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/named_value"}
+          },
+          "source_evidence": {"$ref": "#/$defs/source_evidence"}
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkpoint_id",
+          "description",
+          "source_assertion",
+          "source_evidence",
+          "oracle"
+        ],
+        "properties": {
+          "checkpoint_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "description": {"type": "string", "minLength": 1},
+          "source_assertion": {"type": "string", "minLength": 1},
+          "source_evidence": {"$ref": "#/$defs/source_evidence"},
+          "oracle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "observer",
+              "arguments",
+              "projection",
+              "comparison",
+              "expected"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "observer": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+              },
+              "arguments": {
+                "type": "array",
+                "items": {"$ref": "#/$defs/named_value"}
+              },
+              "projection": {"type": "string"},
+              "comparison": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "contains",
+                  "not_contains",
+                  "matches",
+                  "exists",
+                  "not_exists",
+                  "greater_than",
+                  "greater_or_equal",
+                  "less_than",
+                  "less_or_equal"
+                ]
+              },
+              "expected": {"$ref": "#/$defs/typed_value"}
+            }
+          }
+        }
+      }
+    },
+    "teardown": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "source_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "snippet"],
+      "properties": {
+        "symbol": {"type": "string", "minLength": 1},
+        "snippet": {"type": "string", "minLength": 1}
+      }
+    },
+    "named_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "value_type", "value"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "value_type": {
+          "type": "string",
+          "enum": ["string", "integer", "number", "boolean", "null", "json"]
+        },
+        "value": {"type": "string"}
+      }
+    },
+    "typed_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value_type", "value"],
+      "properties": {
+        "value_type": {
+          "type": "string",
+          "enum": ["string", "integer", "number", "boolean", "null", "json"]
+        },
+        "value": {"type": "string"}
+      }
+    }
+  }
+}
+

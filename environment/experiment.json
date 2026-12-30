@@ -1,0 +1,23 @@
+{
+  "schema": "app2cli_experiment",
+  "model": {
+    "name": "gpt-5.6-sol",
+    "client": "Codex CLI",
+    "client_version": "0.153.4",
+    "reasoning_effort": "high",
+    "invocation_timeout_seconds": 360,
+    "concurrent_workers": 5
+  },
+  "construction_budget": {
+    "maximum_specification_template_reviews": 2,
+    "maximum_command_construction_attempts": 2
+  },
+  "vm": {
+    "operating_system": "Ubuntu 22.04",
+    "architecture": "aarch64",
+    "virtual_cpus": 4,
+    "memory_gb": 8,
+    "storage_gb": 512
+  },
+  "applications_file": "applications.json"
+}

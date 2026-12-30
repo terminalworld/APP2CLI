@@ -1,0 +1,19 @@
+{
+  "platform": {
+    "operating_system": "Ubuntu 22.04",
+    "architecture": "aarch64"
+  },
+  "applications": [
+    {"name": "LibreOffice Writer", "domain": "Office Productivity", "version": "26.2.4.2", "target_functionalities": 204},
+    {"name": "LibreOffice Calc", "domain": "Office Productivity", "version": "26.2.4.2", "target_functionalities": 535},
+    {"name": "LibreOffice Impress", "domain": "Office Productivity", "version": "26.2.4.2", "target_functionalities": 42},
+    {"name": "Krita", "domain": "Image Editing and Digital Painting", "version": "5.3.1", "target_functionalities": 36},
+    {"name": "GIMP", "domain": "Image Editing and Digital Painting", "version": "3.2.4", "target_functionalities": 5},
+    {"name": "Audacity", "domain": "Audio Editing and Music Notation", "version": "3.7.8", "target_functionalities": 78},
+    {"name": "MuseScore", "domain": "Audio Editing and Music Notation", "version": "3.6.2", "target_functionalities": 93},
+    {"name": "Shotcut", "domain": "Video Editing and Streaming", "version": "26.1.30", "target_functionalities": 43},
+    {"name": "OBS Studio", "domain": "Video Editing and Streaming", "version": "32.2.2", "target_functionalities": 41},
+    {"name": "FreeCAD", "domain": "Computer-aided Design", "version": "1.1.3", "target_functionalities": 21},
+    {"name": "Godot", "domain": "Game Development", "version": "4.7.1", "target_functionalities": 369}
+  ]
+}

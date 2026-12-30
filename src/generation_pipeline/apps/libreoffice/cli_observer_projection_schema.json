@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "inspect_page_style:value": {
+      "argument_values": {
+        "property": [
+          "footer_text",
+          "header_text"
+        ]
+      },
+      "null_as": ""
+    },
+    "observe_document_header:text": {
+      "argument_values": {},
+      "gui_state_path": "header.default.text",
+      "null_as": ""
+    },
+    "parse_paragraphs:page_style_name": {
+      "argument_values": {},
+      "value_map": {
+        "None": null
+      }
+    },
+    "parse_tables:cells": {
+      "argument_values": {},
+      "transform": "table_cells"
+    },
+    "parse_tables:column_count": {
+      "argument_values": {},
+      "value_path": "columns.count"
+    },
+    "parse_tables:row_count": {
+      "argument_values": {},
+      "value_path": "rows.count"
+    }
+  },
+  "schema_version": "libreoffice_cli_observer_projection_schema_legacy"
+}

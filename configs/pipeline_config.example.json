@@ -1,0 +1,18 @@
+{
+  "provider": "codex_cli",
+  "model": "gpt-5.6-sol",
+  "temperature": 0.5,
+  "top_p": 0.7,
+  "seed": 42,
+  "api_key_env": "GUI_CLI_LLM_API_KEY",
+  "base_url": "https://api.openai.com/v1",
+  "codex_path": "codex",
+  "harness_root": "../src/third_party/CLI-Anything/libreoffice/agent-harness",
+  "python_executable": "../.venv/bin/python",
+  "output_root": "../runs/pipeline",
+  "replay_dir": "../runs/replay",
+  "max_repair_rounds": 1,
+  "timeout_seconds": 360,
+  "prior_retrieval_enabled": false,
+  "prior_index_path": "../runs/prior_index.json"
+}

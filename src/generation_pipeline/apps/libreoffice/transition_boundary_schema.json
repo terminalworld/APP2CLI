@@ -1,0 +1,11 @@
+{
+  "default_transition_action_policy": "final",
+  "rules": [
+    {
+      "capability": "writer.table.column.modify",
+      "operation": "insert_then_delete_table_columns",
+      "transition_action_policy": "all"
+    }
+  ],
+  "schema_version": "libreoffice_transition_boundary_schema_legacy"
+}

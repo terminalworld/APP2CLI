@@ -1,0 +1,12 @@
+application_unit,target_functionalities,implementation_entry_points
+LibreOffice Writer,204,src/generation_pipeline/apps/libreoffice/app_registry.py;src/generation_pipeline/apps/libreoffice/uno_connector.py
+LibreOffice Calc,535,src/generation_pipeline/apps/libreoffice/app_registry.py;src/generation_pipeline/apps/libreoffice/uno_connector.py
+LibreOffice Impress,42,src/generation_pipeline/apps/libreoffice/app_registry.py;src/generation_pipeline/apps/libreoffice/uno_connector.py
+Audacity,78,src/generation_pipeline/apps/audacity/cli_adapter.py;src/generation_pipeline/apps/audacity/source_shortcut.py
+FreeCAD,21,src/generation_pipeline/apps/freecad/python_connector.py;src/generation_pipeline/apps/freecad/requests.py;src/generation_pipeline/apps/freecad/extended_connector.py
+GIMP,5,src/generation_pipeline/apps/gimp/capability_registry.py;src/generation_pipeline/apps/gimp/target_contract.py
+Godot 4,369,src/generation_pipeline/apps/godot/connector.py;src/generation_pipeline/apps/godot/request_compiler.py
+Krita,36,src/generation_pipeline/apps/krita/cli_adapter.py;src/generation_pipeline/apps/krita/node_export_adapter.py
+MuseScore,93,src/generation_pipeline/apps/musescore/adapter.py;src/generation_pipeline/apps/musescore/capability_registry.py;src/generation_pipeline/apps/musescore/target_contract.py
+OBS Studio,41,src/generation_pipeline/apps/obs_studio/cli_adapter.py;src/generation_pipeline/apps/obs_studio/capability_registry.py;src/generation_pipeline/apps/obs_studio/websocket_client.py
+Shotcut,43,src/generation_pipeline/apps/shotcut/mlt_adapter.py;src/generation_pipeline/apps/shotcut/capability_registry.py;src/generation_pipeline/apps/shotcut/target_contract.py

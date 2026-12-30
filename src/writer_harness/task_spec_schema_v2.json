@@ -1,0 +1,161 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "app",
+    "source_test",
+    "seed_assets",
+    "actions",
+    "checkpoints",
+    "teardown",
+    "unresolved"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 2},
+    "task_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "app": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "source_test": {"type": "string", "minLength": 1},
+    "seed_assets": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action_id",
+              "capability",
+              "operation_type",
+              "arguments",
+              "source_evidence"
+            ],
+            "properties": {
+              "action_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "capability": {"type": "string", "const": "writer.table.set_cell"},
+              "operation_type": {"type": "string", "const": "writer_table_set_cell"},
+              "arguments": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["table", "row", "column", "value"],
+                "properties": {
+                  "table": {"type": "integer", "minimum": 1},
+                  "row": {"type": "integer", "minimum": 1},
+                  "column": {"type": "integer", "minimum": 1},
+                  "value": {"type": "string"}
+                }
+              },
+              "source_evidence": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["symbol", "snippet"],
+                "properties": {
+                  "symbol": {"type": "string", "minLength": 1},
+                  "snippet": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action_id",
+              "capability",
+              "operation_type",
+              "arguments",
+              "source_evidence"
+            ],
+            "properties": {
+              "action_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+              "capability": {"type": "string", "const": "writer.table.append_row"},
+              "operation_type": {"type": "string", "const": "writer_table_append_row"},
+              "arguments": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["table", "values"],
+                "properties": {
+                  "table": {"type": "integer", "minimum": 1},
+                  "values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "source_evidence": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["symbol", "snippet"],
+                "properties": {
+                  "symbol": {"type": "string", "minLength": 1},
+                  "snippet": {"type": "string", "minLength": 1}
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkpoint_id",
+          "description",
+          "source_assertion",
+          "source_evidence",
+          "oracle"
+        ],
+        "properties": {
+          "checkpoint_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "description": {"type": "string", "minLength": 1},
+          "source_assertion": {"type": "string", "minLength": 1},
+          "source_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["symbol", "snippet"],
+            "properties": {
+              "symbol": {"type": "string", "minLength": 1},
+              "snippet": {"type": "string", "minLength": 1}
+            }
+          },
+          "oracle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "table", "cells"],
+            "properties": {
+              "kind": {"type": "string", "const": "table_cells_equal"},
+              "table": {"type": "integer", "minimum": 1},
+              "cells": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["row", "column", "value"],
+                  "properties": {
+                    "row": {"type": "integer", "minimum": 1},
+                    "column": {"type": "integer", "minimum": 1},
+                    "value": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "teardown": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "unresolved": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}
